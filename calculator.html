@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probability Calculator - Learning Resource</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="bg-dark text-white py-4">
+        <div class="container">
+            <h1 class="text-center">Probability Distributions</h1>
+            <p class="text-center">A comprehensive learning resource for probability theory</p>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basics.html">Basics</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="distributionsDropdown" data-bs-toggle="dropdown">Distributions</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="distributions/normal.html">Normal Distribution</a></li>
+                            <li><a class="dropdown-item" href="distributions/binomial.html">Binomial Distribution</a></li>
+                            <li><a class="dropdown-item" href="distributions/poisson.html">Poisson Distribution</a></li>
+                            <li><a class="dropdown-item" href="distributions/uniform.html">Uniform Distribution</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="calculator.html">Probability Calculator</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <section class="mb-5">
+            <h2>Interactive Probability Calculator</h2>
+            <p>Use this calculator to compute probabilities for different probability distributions. Select a distribution type, enter the required parameters, and get the probability results instantly.</p>
+        </section>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-4 mb-5">
+                    <h3>Calculator Parameters</h3>
+                    
+                    <div class="mb-4">
+                        <label for="distributionType" class="form-label">Distribution Type:</label>
+                        <select id="distributionType" class="form-select">
+                            <option value="normal">Normal Distribution</option>
+                            <option value="binomial">Binomial Distribution</option>
+                            <option value="poisson">Poisson Distribution</option>
+                            <option value="uniform">Uniform Distribution</option>
+                        </select>
+                    </div>
+
+                    <!-- Normal Distribution Parameters -->
+                    <div id="normalParams" class="params-group">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="normalMean" class="form-label">Mean (μ):</label>
+                                <input type="number" id="normalMean" class="form-control" value="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="normalStd" class="form-label">Standard Deviation (σ):</label>
+                                <input type="number" id="normalStd" class="form-control" value="1" min="0.1">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="normalValue" class="form-label">Value (x):</label>
+                            <input type="number" id="normalValue" class="form-control" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Probability Type:</label>
+                            <div class="form-check">
+                                <input type="radio" id="normalPDF" name="normalType" class="form-check-input" checked>
+                                <label for="normalPDF" class="form-check-label">P(X = x) - PDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="normalCDF" name="normalType" class="form-check-input">
+                                <label for="normalCDF" class="form-check-label">P(X ≤ x) - CDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="normalComplement" name="normalType" class="form-check-input">
+                                <label for="normalComplement" class="form-check-label">P(X > x) - Complement</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Binomial Distribution Parameters -->
+                    <div id="binomialParams" class="params-group" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="binomialN" class="form-label">Number of Trials (n):</label>
+                                <input type="number" id="binomialN" class="form-control" value="10" min="1">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="binomialP" class="form-label">Probability of Success (p):</label>
+                                <input type="number" id="binomialP" class="form-control" value="0.5" min="0" max="1" step="0.01">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="binomialK" class="form-label">Number of Successes (k):</label>
+                            <input type="number" id="binomialK" class="form-control" value="5" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Probability Type:</label>
+                            <div class="form-check">
+                                <input type="radio" id="binomialPMF" name="binomialType" class="form-check-input" checked>
+                                <label for="binomialPMF" class="form-check-label">P(X = k) - PMF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="binomialCDF" name="binomialType" class="form-check-input">
+                                <label for="binomialCDF" class="form-check-label">P(X ≤ k) - CDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="binomialComplement" name="binomialType" class="form-check-input">
+                                <label for="binomialComplement" class="form-check-label">P(X > k) - Complement</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Poisson Distribution Parameters -->
+                    <div id="poissonParams" class="params-group" style="display: none;">
+                        <div class="mb-3">
+                            <label for="poissonLambda" class="form-label">Rate Parameter (λ):</label>
+                            <input type="number" id="poissonLambda" class="form-control" value="3" min="0.1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="poissonK" class="form-label">Number of Events (k):</label>
+                            <input type="number" id="poissonK" class="form-control" value="2" min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Probability Type:</label>
+                            <div class="form-check">
+                                <input type="radio" id="poissonPMF" name="poissonType" class="form-check-input" checked>
+                                <label for="poissonPMF" class="form-check-label">P(X = k) - PMF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="poissonCDF" name="poissonType" class="form-check-input">
+                                <label for="poissonCDF" class="form-check-label">P(X ≤ k) - CDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="poissonComplement" name="poissonType" class="form-check-input">
+                                <label for="poissonComplement" class="form-check-label">P(X > k) - Complement</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Uniform Distribution Parameters -->
+                    <div id="uniformParams" class="params-group" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="uniformA" class="form-label">Minimum Value (a):</label>
+                                <input type="number" id="uniformA" class="form-control" value="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="uniformB" class="form-label">Maximum Value (b):</label>
+                                <input type="number" id="uniformB" class="form-control" value="10">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="uniformX" class="form-label">Value (x):</label>
+                                <input type="number" id="uniformX" class="form-control" value="5">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="uniformY" class="form-label">Upper Value (y) - for interval:</label>
+                                <input type="number" id="uniformY" class="form-control" value="7">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Probability Type:</label>
+                            <div class="form-check">
+                                <input type="radio" id="uniformPDF" name="uniformType" class="form-check-input" checked>
+                                <label for="uniformPDF" class="form-check-label">P(X = x) - PDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="uniformCDF" name="uniformType" class="form-check-input">
+                                <label for="uniformCDF" class="form-check-label">P(X ≤ x) - CDF</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" id="uniformInterval" name="uniformType" class="form-check-input">
+                                <label for="uniformInterval" class="form-check-label">P(x ≤ X ≤ y) - Interval</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="calculate" class="btn btn-primary w-100">Calculate Probability</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card p-4 mb-5">
+                    <h3>Results</h3>
+                    <div id="results" class="mt-4">
+                        <p class="text-center text-muted">Enter parameters and click "Calculate Probability" to see results</p>
+                    </div>
+                </div>
+                
+                <div class="card p-4">
+                    <h3>Visualization</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="probabilityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-5">
+            <h3>How to Use the Calculator</h3>
+            <ol>
+                <li>Select the probability distribution type from the dropdown menu.</li>
+                <li>Enter the required parameters for the selected distribution.</li>
+                <li>Choose the type of probability you want to calculate (PDF/PMF, CDF, or complement).</li>
+                <li>Click the "Calculate Probability" button to get the result.</li>
+                <li>The result will be displayed along with a visualization of the distribution.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2023 Probability Distributions Learning Resource</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/probability-calculator.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show/hide parameters based on selected distribution type
+            const distributionType = document.getElementById('distributionType');
+            
+            distributionType.addEventListener('change', function() {
+                const type = this.value;
+                
+                // Hide all parameter groups
+                document.querySelectorAll('.params-group').forEach(group => {
+                    group.style.display = 'none';
+                });
+                
+                // Show the selected parameter group
+                document.getElementById(`${type}Params`).style.display = 'block';
+                
+                // Clear previous results
+                document.getElementById('results').innerHTML = 
+                    '<p class="text-center text-muted">Enter parameters and click "Calculate Probability" to see results</p>';
+            });
+
+            // Initialize chart
+            const ctx = document.getElementById('probabilityChart').getContext('2d');
+            let probabilityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Probability Distribution',
+                        data: [],
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Probability'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Value'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Calculate probability when button is clicked
+            document.getElementById('calculate').addEventListener('click', function() {
+                const type = distributionType.value;
+                let result, distributionData;
+
+                try {
+                    switch (type) {
+                        case 'normal':
+                            result = calculateNormal();
+                            distributionData = ProbabilityDistributions.Normal.generateData(
+                                parseFloat(document.getElementById('normalMean').value),
+                                parseFloat(document.getElementById('normalStd').value)
+                            );
+                            break;
+                        case 'binomial':
+                            result = calculateBinomial();
+                            distributionData = ProbabilityDistributions.Binomial.generateData(
+                                parseInt(document.getElementById('binomialN').value),
+                                parseFloat(document.getElementById('binomialP').value)
+                            );
+                            break;
+                        case 'poisson':
+                            result = calculatePoisson();
+                            distributionData = ProbabilityDistributions.Poisson.generateData(
+                                parseFloat(document.getElementById('poissonLambda').value)
+                            );
+                            break;
+                        case 'uniform':
+                            result = calculateUniform();
+                            distributionData = ProbabilityDistributions.Uniform.generateData(
+                                parseFloat(document.getElementById('uniformA').value),
+                                parseFloat(document.getElementById('uniformB').value)
+                            );
+                            break;
+                    }
+
+                    // Display results
+                    document.getElementById('results').innerHTML = `
+                        <div class="alert alert-success">
+                            <h4>Probability Result</h4>
+                            <p><strong>Distribution:</strong> ${type.charAt(0).toUpperCase() + type.slice(1)}</p>
+                            <p><strong>Calculation:</strong> ${result.description}</p>
+                            <p><strong>Result:</strong> ${result.value.toFixed(6)}</p>
+                        </div>
+                    `;
+
+                    // Update chart
+                    updateChart(distributionData, type);
+
+                } catch (error) {
+                    document.getElementById('results').innerHTML = `
+                        <div class="alert alert-danger">
+                            <h4>Error</h4>
+                            <p>${error.message}</p>
+                        </div>
+                    `;
+                }
+            });
+
+            // Function to update the chart with new data
+            function updateChart(data, type) {
+                probabilityChart.data.labels = data.map(point => point.x.toFixed(2));
+                probabilityChart.data.datasets[0].data = data.map(point => point.y);
+                probabilityChart.data.datasets[0].label = `${type.charAt(0).toUpperCase() + type.slice(1)} Distribution`;
+                
+                // Adjust chart type based on distribution
+                if (type === 'binomial' || type === 'poisson') {
+                    probabilityChart.config.type = 'bar';
+                } else {
+                    probabilityChart.config.type = 'line';
+                }
+                
+                probabilityChart.update();
+            }
+
+            // Normal distribution calculation
+            function calculateNormal() {
+                const mean = parseFloat(document.getElementById('normalMean').value);
+                const std = parseFloat(document.getElementById('normalStd').value);
+                const x = parseFloat(document.getElementById('normalValue').value);
+                
+                if (isNaN(mean) || isNaN(std) || isNaN(x)) {
+                    throw new Error('Please enter valid numbers for all parameters');
+                }
+                
+                if (std <= 0) {
+                    throw new Error('Standard deviation must be positive');
+                }
+                
+                if (document.getElementById('normalPDF').checked) {
+                    const pdf = ProbabilityDistributions.Normal.pdf(x, mean, std);
+                    return {
+                        value: pdf,
+                        description: `P(X = ${x}) with μ = ${mean}, σ = ${std}`
+                    };
+                } else if (document.getElementById('normalCDF').checked) {
+                    const cdf = ProbabilityDistributions.Normal.cdf(x, mean, std);
+                    return {
+                        value: cdf,
+                        description: `P(X ≤ ${x}) with μ = ${mean}, σ = ${std}`
+                    };
+                } else {
+                    const complement = 1 - ProbabilityDistributions.Normal.cdf(x, mean, std);
+                    return {
+                        value: complement,
+                        description: `P(X > ${x}) with μ = ${mean}, σ = ${std}`
+                    };
+                }
+            }
+
+            // Binomial distribution calculation
+            function calculateBinomial() {
+                const n = parseInt(document.getElementById('binomialN').value);
+                const p = parseFloat(document.getElementById('binomialP').value);
+                const k = parseInt(document.getElementById('binomialK').value);
+                
+                if (isNaN(n) || isNaN(p) || isNaN(k)) {
+                    throw new Error('Please enter valid numbers for all parameters');
+                }
+                
+                if (n <= 0 || !Number.isInteger(n)) {
+                    throw new Error('Number of trials must be a positive integer');
+                }
+                
+                if (p < 0 || p > 1) {
+                    throw new Error('Probability must be between 0 and 1');
+                }
+                
+                if (k < 0 || k > n || !Number.isInteger(k)) {
+                    throw new Error('Number of successes must be an integer between 0 and n');
+                }
+                
+                if (document.getElementById('binomialPMF').checked) {
+                    const pmf = ProbabilityDistributions.Binomial.pmf(k, n, p);
+                    return {
+                        value: pmf,
+                        description: `P(X = ${k}) with n = ${n}, p = ${p}`
+                    };
+                } else if (document.getElementById('binomialCDF').checked) {
+                    const cdf = ProbabilityDistributions.Binomial.cdf(k, n, p);
+                    return {
+                        value: cdf,
+                        description: `P(X ≤ ${k}) with n = ${n}, p = ${p}`
+                    };
+                } else {
+                    const complement = 1 - ProbabilityDistributions.Binomial.cdf(k, n, p);
+                    return {
+                        value: complement,
+                        description: `P(X > ${k}) with n = ${n}, p = ${p}`
+                    };
+                }
+            }
+
+            // Poisson distribution calculation
+            function calculatePoisson() {
+                const lambda = parseFloat(document.getElementById('poissonLambda').value);
+                const k = parseInt(document.getElementById('poissonK').value);
+                
+                if (isNaN(lambda) || isNaN(k)) {
+                    throw new Error('Please enter valid numbers for all parameters');
+                }
+                
+                if (lambda <= 0) {
+                    throw new Error('Lambda must be positive');
+                }
+                
+                if (k < 0 || !Number.isInteger(k)) {
+                    throw new Error('Number of events must be a non-negative integer');
+                }
+                
+                if (document.getElementById('poissonPMF').checked) {
+                    const pmf = ProbabilityDistributions.Poisson.pmf(k, lambda);
+                    return {
+                        value: pmf,
+                        description: `P(X = ${k}) with λ = ${lambda}`
+                    };
+                } else if (document.getElementById('poissonCDF').checked) {
+                    const cdf = ProbabilityDistributions.Poisson.cdf(k, lambda);
+                    return {
+                        value: cdf,
+                        description: `P(X ≤ ${k}) with λ = ${lambda}`
+                    };
+                } else {
+                    const complement = 1 - ProbabilityDistributions.Poisson.cdf(k, lambda);
+                    return {
+                        value: complement,
+                        description: `P(X > ${k}) with λ = ${lambda}`
+                    };
+                }
+            }
+
+            // Uniform distribution calculation
+            function calculateUniform() {
+                const a = parseFloat(document.getElementById('uniformA').value);
+                const b = parseFloat(document.getElementById('uniformB').value);
+                const x = parseFloat(document.getElementById('uniformX').value);
+                const y = parseFloat(document.getElementById('uniformY').value);
+                
+                if (isNaN(a) || isNaN(b) || isNaN(x)) {
+                    throw new Error('Please enter valid numbers for all required parameters');
+                }
+                
+                if (a >= b) {
+                    throw new Error('Minimum value must be less than maximum value');
+                }
+                
+                if (document.getElementById('uniformPDF').checked) {
+                    const pdf = ProbabilityDistributions.Uniform.pdf(x, a, b);
+                    return {
+                        value: pdf,
+                        description: `P(X = ${x}) with a = ${a}, b = ${b}`
+                    };
+                } else if (document.getElementById('uniformCDF').checked) {
+                    const cdf = ProbabilityDistributions.Uniform.cdf(x, a, b);
+                    return {
+                        value: cdf,
+                        description: `P(X ≤ ${x}) with a = ${a}, b = ${b}`
+                    };
+                } else {
+                    if (isNaN(y)) {
+                        throw new Error('Please enter a valid upper value for the interval');
+                    }
+                    const intervalProb = ProbabilityDistributions.Uniform.cdf(y, a, b) - 
+                                        ProbabilityDistributions.Uniform.cdf(x, a, b);
+                    return {
+                        value: intervalProb,
+                        description: `P(${x} ≤ X ≤ ${y}) with a = ${a}, b = ${b}`
+                    };
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binomial Distribution - Learning Resource</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="bg-dark text-white py-4">
+        <div class="container">
+            <h1 class="text-center">Probability Distributions</h1>
+            <p class="text-center">A comprehensive learning resource for probability theory</p>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../basics.html">Basics</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="distributionsDropdown" data-bs-toggle="dropdown">Distributions</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="normal.html">Normal Distribution</a></li>
+                            <li><a class="dropdown-item active" href="binomial.html">Binomial Distribution</a></li>
+                            <li><a class="dropdown-item" href="poisson.html">Poisson Distribution</a></li>
+                            <li><a class="dropdown-item" href="uniform.html">Uniform Distribution</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../calculator.html">Probability Calculator</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <section class="mb-5">
+            <h2>Binomial Distribution</h2>
+            <p>The binomial distribution is a discrete probability distribution that models the number of successes in a fixed number of independent trials, where each trial has two possible outcomes (success or failure) and the probability of success is constant throughout all trials.</p>
+        </section>
+
+        <section class="mb-5">
+            <h3>Probability Mass Function</h3>
+            <p>The probability mass function (PMF) of the binomial distribution is given by:</p>
+            <p class="formula">P(X = k) = C(n, k) * p^k * (1-p)^(n-k)</p>
+            <p>Where:</p>
+            <ul>
+                <li>n is the number of trials</li>
+                <li>k is the number of successes (0 ≤ k ≤ n)</li>
+                <li>p is the probability of success in a single trial</li>
+                <li>C(n, k) is the binomial coefficient: n! / (k! * (n-k)!)</li>
+                <li>! denotes the factorial function</li>
+            </ul>
+        </section>
+
+        <section class="mb-5">
+            <h3>Properties of Binomial Distribution</h3>
+            <ul>
+                <li>It is a discrete distribution with possible values 0, 1, 2, ..., n</li>
+                <li>The mean (expected value) is μ = np</li>
+                <li>The variance is σ² = np(1-p)</li>
+                <li>The standard deviation is σ = √(np(1-p))</li>
+                <li>For large n, if p is not too close to 0 or 1, the binomial distribution can be approximated by a normal distribution</li>
+                <li>For small p and large n, the binomial distribution can be approximated by a Poisson distribution</li>
+            </ul>
+        </section>
+
+        <section class="mb-5">
+            <h3>Assumptions of Binomial Distribution</h3>
+            <p>The binomial distribution is appropriate when the following conditions are met:</p>
+            <ul>
+                <li>The experiment consists of a fixed number of trials, n</li>
+                <li>Each trial results in one of two outcomes: success or failure</li>
+                <li>The probability of success, p, is constant for each trial</li>
+                <li>The trials are independent of each other</li>
+            </ul>
+        </section>
+
+        <section class="mb-5">
+            <h3>Visualization of Binomial Distribution</h3>
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="binomialDistributionChart"></canvas>
+            </div>
+            
+            <div class="calculator-form mt-4">
+                <h4>Adjust Distribution Parameters</h4>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="trials" class="form-label">Number of Trials (n):</label>
+                        <input type="number" id="trials" class="form-control" value="10" min="1" max="100" step="1">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="probability" class="form-label">Probability of Success (p):</label>
+                        <input type="number" id="probability" class="form-control" value="0.5" min="0" max="1" step="0.05">
+                    </div>
+                </div>
+                <button id="updateChart" class="btn btn-primary">Update Chart</button>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h3>Cumulative Distribution Function</h3>
+            <p>The cumulative distribution function (CDF) of the binomial distribution gives the probability of getting at most k successes in n trials:</p>
+            <p class="formula">P(X ≤ k) = Σ (from i=0 to k) [C(n, i) * p^i * (1-p)^(n-i)]</p>
+            <p>This is the sum of the probabilities for all values from 0 up to k.</p>
+        </section>
+
+        <section>
+            <h3>Applications of Binomial Distribution</h3>
+            <p>The binomial distribution has numerous applications across various fields:</p>
+            <ul>
+                <li><strong>Quality Control:</strong> Testing products for defects, where each product is a trial and a defect is a "success" (in the statistical sense)</li>
+                <li><strong>Medical Research:</strong> Clinical trials, where each patient is a trial and recovery is a success</li>
+                <li><strong>Marketing:</strong> Survey sampling, where each respondent is a trial and a positive response is a success</li>
+                <li><strong>Finance:</strong> Risk assessment, modeling the probability of default on loans</li>
+                <li><strong>Games of Chance:</strong> Calculating probabilities in games involving coin flips, dice rolls, etc.</li>
+                <li><strong>Manufacturing:</strong> Modeling the number of defective items in a production run</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2023 Probability Distributions Learning Resource</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/probability-calculator.js"></script>
+    <script>
+        // Script for binomial distribution visualization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize chart
+            const ctx = document.getElementById('binomialDistributionChart').getContext('2d');
+            
+            // Default parameters
+            let n = 10;
+            let p = 0.5;
+            
+            // Generate initial data
+            const data = ProbabilityDistributions.Binomial.generateData(n, p);
+            
+            // Extract x and y values
+            const xValues = data.map(point => point.x);
+            const yValues = data.map(point => point.y);
+            
+            // Create chart
+            const binomialChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: xValues,
+                    datasets: [{
+                        label: `Binomial Distribution (n=${n}, p=${p})`,
+                        data: yValues,
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Number of Successes (k)'
+                            },
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Probability'
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Binomial Distribution PMF'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `P(X = ${context.parsed.x}) = ${context.parsed.y.toFixed(4)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Update chart when parameters change
+            document.getElementById('updateChart').addEventListener('click', function() {
+                n = parseInt(document.getElementById('trials').value);
+                p = parseFloat(document.getElementById('probability').value);
+                
+                // Validate inputs
+                if (isNaN(n) || isNaN(p) || n < 1 || p < 0 || p > 1) {
+                    alert('Please enter valid values (n must be at least 1, p must be between 0 and 1)');
+                    return;
+                }
+                
+                // Generate new data
+                const newData = ProbabilityDistributions.Binomial.generateData(n, p);
+                
+                // Update chart data
+                binomialChart.data.labels = newData.map(point => point.x);
+                binomialChart.data.datasets[0].data = newData.map(point => point.y);
+                binomialChart.data.datasets[0].label = `Binomial Distribution (n=${n}, p=${p})`;
+                
+                // Update chart
+                binomialChart.update();
+            });
+        });
+    </script>
+</body>
+</html>
